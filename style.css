@@ -534,8 +534,8 @@ body.locked {
 }
 
 .verse-cal-wrap {
-  width: min(52vw, 200px);
-  margin: 0 auto 4px;
+  width: min(56vw, 220px);
+  margin: 0 auto 6px;
 }
 
 .verse-cal-svg {
@@ -549,10 +549,10 @@ body.locked {
 
 .monogram {
   font-family: 'Italianno', cursive;
-  font-size: 118px;
+  font-size: 54px;
   line-height: 0.9;
   color: var(--burg);
-  margin: 4px 0 10px;
+  margin: 2px 0 8px;
   direction: ltr;
 }
 
