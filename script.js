@@ -1,8 +1,6 @@
 (() => {
   'use strict';
 
-  const ARABIC_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-
   /* -------------------------------------------
    * 1. Falling Petals (run on DOMContentLoaded)
    * ------------------------------------------- */
@@ -109,8 +107,8 @@
   }
 
   // countdown — only the seconds heart beats on change
-  const target = new Date('2027-02-15T18:00:00').getTime();
-  const toAr = (n) => String(n).padStart(2, '0').replace(/\d/g, (d) => ARABIC_DIGITS[d]);
+  const target = new Date('2027-02-15T17:00:00+02:00').getTime();
+  const pad2 = (n) => String(n).padStart(2, '0');
   const cdD = document.getElementById('cdD');
   const cdH = document.getElementById('cdH');
   const cdM = document.getElementById('cdM');
@@ -124,10 +122,10 @@
     const h = Math.floor(t / 36e5);  t %= 36e5;
     const m = Math.floor(t / 6e4);   t %= 6e4;
     const s = Math.floor(t / 1e3);
-    if (cdD) cdD.textContent = toAr(d);
-    if (cdH) cdH.textContent = toAr(h);
-    if (cdM) cdM.textContent = toAr(m);
-    if (cdS) cdS.textContent = toAr(s);
+    if (cdD) cdD.textContent = pad2(d);
+    if (cdH) cdH.textContent = pad2(h);
+    if (cdM) cdM.textContent = pad2(m);
+    if (cdS) cdS.textContent = pad2(s);
     if (secHeart && lastSec !== null && s !== lastSec) {
       secHeart.classList.remove('beat');
       void secHeart.offsetWidth;
@@ -151,7 +149,7 @@
         'BEGIN:VEVENT',
         'UID:mohammed-menna-20270215@rosewater',
         'DTSTAMP:20261206T120000Z',
-        'DTSTART:20270215T093000Z',
+        'DTSTART:20270215T150000Z',
         'DTEND:20270215T170000Z',
         'SUMMARY:زفاف محمد ومنة | Mohammed & Menna Wedding',
         'DESCRIPTION:نحتفل بزفاف محمد ومنة في قاعة الماسة – شاطئ بحر غزة، غزة',

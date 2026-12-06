@@ -71,10 +71,10 @@ body.locked {
 
 .wash-1 { top: -40px; left: -8%; }
 .wash-2 { top: 680px; right: -8%; transform: scaleX(-1); }
-.wash-3 { top: 1850px; left: -8%; }
-.wash-4 { top: 2700px; right: -8%; }
-.wash-5 { top: 3550px; left: -8%; }
-.wash-6 { top: 4400px; right: -8%; }
+.wash-3 { top: 1500px; left: -8%; }
+.wash-4 { top: 2250px; right: -8%; }
+.wash-5 { top: 3000px; left: -8%; }
+.wash-6 { top: 3750px; right: -8%; }
 
 /* 1) Falling petals (whole page, always running, inside 430px column) */
 #petals {
@@ -377,15 +377,6 @@ body.locked {
   mask-image: linear-gradient(to top, transparent 11px, #000 48px);
 }
 
-.bq-gal-tl {
-  top: -8px;
-  left: -10px;
-  width: 205px;
-  transform: scaleX(-1);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 11px, #000 48px);
-  mask-image: linear-gradient(to bottom, transparent 11px, #000 48px);
-}
-
 .bq-det-tr {
   top: -8px;
   right: -10px;
@@ -543,8 +534,8 @@ body.locked {
 }
 
 .verse-cal-wrap {
-  width: min(80vw, 380px);
-  margin: 0 auto 6px;
+  width: min(52vw, 200px);
+  margin: 0 auto 4px;
 }
 
 .verse-cal-svg {
@@ -653,6 +644,8 @@ body.locked {
   font-weight: 600;
   font-size: 16.5px;
   color: var(--olive);
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 
 .pill-dot {
@@ -777,23 +770,42 @@ body.locked {
 }
 
 .cd-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  direction: ltr;
   margin-top: 28px;
 }
 
 .cd-heart {
   position: relative;
   min-width: 0;
-  width: 100%;
+  width: 146px;
   aspect-ratio: 100 / 92;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding-bottom: 14%;
+  padding-bottom: 20px;
   filter: drop-shadow(0 10px 18px rgba(40, 5, 15, 0.35));
+}
+
+.cd-heart[data-u="d"] {
+  margin-left: 0;
+}
+
+.cd-heart[data-u="h"] {
+  margin-left: calc((100% - 146px) * 0.3333);
+  margin-top: -36px;
+}
+
+.cd-heart[data-u="m"] {
+  margin-left: calc((100% - 146px) * 0.6667);
+  margin-top: -36px;
+}
+
+.cd-heart[data-u="s"] {
+  margin-left: calc(100% - 146px);
+  margin-top: -36px;
 }
 
 .cd-heart svg.shape {
@@ -807,7 +819,7 @@ body.locked {
 .cd-heart .num {
   position: relative;
   font-family: "Amiri", serif;
-  font-size: 40px;
+  font-size: 34px;
   line-height: 1;
   color: #fff5f6;
 }
@@ -815,17 +827,17 @@ body.locked {
 .cd-heart .ar {
   position: relative;
   font-family: "Amiri", serif;
-  font-size: 16px;
+  font-size: 15px;
   line-height: 1.2;
   color: #f7d9df;
-  margin-top: 4px;
+  margin-top: 3px;
 }
 
 .cd-heart .en {
   position: relative;
   font-family: "Cormorant Garamond", serif;
   font-style: italic;
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 1.1;
   color: #cfe3f2;
 }
@@ -885,80 +897,7 @@ body.locked {
   #cdSecHeart.beat { animation: none; }
 }
 
-/* 5. Our Moments Gallery (#rwGal) */
-.sec-gallery {
-  padding-top: 96px;
-  padding-bottom: 84px;
-}
-
-.gal-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  column-gap: 18px;
-  row-gap: 28px;
-  margin-top: 34px;
-  align-items: start;
-}
-
-.gal-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-/* In RTL, 2nd & 4th items are in the left column */
-.gal-left {
-  margin-top: 56px;
-}
-
-.gal-arch {
-  width: 160px;
-  height: 216px;
-  border-radius: 80px 80px 12px 12px;
-  border: 4px solid #ffffff;
-  overflow: hidden;
-  box-shadow: 0 14px 28px rgba(76, 15, 34, 0.12);
-  background: #fff;
-  transition: transform 0.4s;
-}
-
-.gal-arch:hover,
-.gal-arch:active {
-  transform: translateY(-4px);
-}
-
-.gal-arch img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center top;
-  display: block;
-}
-
-.gal-card figcaption {
-  margin-top: 12px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.gal-cap-ar {
-  font-family: 'Amiri', serif;
-  font-weight: 700;
-  font-size: 18.5px;
-  color: var(--burg);
-  line-height: 1.35;
-}
-
-.gal-cap-en {
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-size: 15.5px;
-  color: var(--olive);
-  line-height: 1.3;
-}
-
-/* 6. Details of the Day */
+/* 5. Details of the Day */
 .sec-details {
   padding-top: 90px;
   padding-bottom: 64px;
