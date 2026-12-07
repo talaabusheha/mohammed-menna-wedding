@@ -1478,3 +1478,67 @@ body.locked {
   color: var(--burg2);
   margin-top: 10px;
 }
+
+/* Floating auto-scroll toggle (inside 430px column) */
+.auto-scroll-dock {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  padding: 0 18px;
+  display: flex;
+  justify-content: flex-end;
+  pointer-events: none;
+  z-index: 45;
+}
+
+.auto-scroll-dock[hidden] {
+  display: none;
+}
+
+.auto-scroll-btn {
+  pointer-events: auto;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(107, 23, 48, 0.85);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #fff5f6;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(76, 15, 34, 0.24);
+  transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.25s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.auto-scroll-btn:hover {
+  background: rgba(122, 29, 55, 0.95);
+  transform: scale(1.06);
+}
+
+.auto-scroll-btn:active {
+  transform: scale(0.95);
+}
+
+.auto-scroll-btn .ico-pause {
+  display: none;
+}
+
+.auto-scroll-btn.is-scrolling .ico-pause {
+  display: block;
+}
+
+.auto-scroll-btn.is-scrolling .ico-play {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auto-scroll-dock {
+    display: none;
+  }
+}
